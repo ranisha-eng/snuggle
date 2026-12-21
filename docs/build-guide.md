@@ -87,59 +87,42 @@ Every milestone uses the same nine actions. Commands are for PowerShell.
 
 ## Step 0: Playwright smoke test
 
-> **Postponed:** do this step after M1 Part B. Until then, skip the Playwright commands in the routine. Set up the separate Playwright test database (M1 Part A, action 8) when you do this step.
+**Note:** A smoke test answers one question: does the app start and connect? This step was done after M1 Part B, so it includes the login tests too. Every later feature adds its browser tests here.
 
-**Note:** A smoke test answers one question: does the app start and connect? Building it now means every later feature has a place for its browser tests.
+**Branch:** `step0-playwright`
 
-**Branch:** `step0-smoke-test`
-
-1. Install Playwright and its browser:
+1. **On a new computer**, install Playwright and its browser once:
    ```powershell
    cd "$HOME\Documents\snuggle\e2e"
-   npm init -y
-   npm install -D @playwright/test @types/node
+   npm install
    npx playwright install chromium
    ```
-2. Create `e2e/playwright.config.ts`. It starts both servers for you:
-   ```ts
-   import { defineConfig } from '@playwright/test'
+2. **Know the files:**
 
-   export default defineConfig({
-     testDir: './tests',
-     workers: 1, // tests will share one database
-     reporter: 'html',
-     use: { baseURL: 'http://localhost:5173', trace: 'retain-on-failure' },
-     webServer: [
-       {
-         command: '.venv\\Scripts\\python.exe -m uvicorn app.main:app --port 8000',
-         cwd: '../backend',
-         url: 'http://localhost:8000/health',
-         reuseExistingServer: true,
-       },
-       {
-         command: 'npm run dev',
-         cwd: '../frontend',
-         url: 'http://localhost:5173',
-         reuseExistingServer: true,
-       },
-     ],
-   })
-   ```
-3. Create `e2e/tests/smoke.spec.ts`:
-   ```ts
-   import { test, expect } from '@playwright/test'
+   | Path in `e2e` | What it does |
+   |---|---|
+   | `playwright.config.ts` | Starts a separate backend (8001), frontend (5174) and database for tests |
+   | `fixtures/test.ts` | Clears the test data before each test and offers a ready-made user |
+   | `pages/` | One file per screen, listing its fields and actions (a "page object") |
+   | `tests/` | The tests |
 
-   test('TC-SMOKE-001 app connects to the backend @smoke', async ({ page }) => {
-     await page.goto('/')
-     await expect(page.getByTestId('backend-status')).toHaveText('Backend is connected')
-   })
+3. **Run the tests.** Your own servers can stay running:
+   ```powershell
+   npx playwright test
+   npx playwright test --grep "@smoke"
+   npx playwright show-report
    ```
-4. Run it: `npx playwright test --grep "@smoke"`
-5. Open the report: `npx playwright show-report`
+   Keep the quotes around `"@smoke"`, because PowerShell gives a bare `@` a special meaning.
+4. **Watch a test run** in a visible browser, one step at a time: `npx playwright test --ui`
+5. **Add a test for a new screen:**
+   - Create its page object in `pages/`, using the screen's `data-testid`s.
+   - Add it to `fixtures/test.ts`.
+   - Write the test, importing `test` and `expect` from `../fixtures/test`.
+   - Start the title with the next test case ID, such as `TC-PET-001`.
 
 **Check it works**
-- [ ] The smoke test passes.
-- [ ] It fails if you change the expected text, and passes again when you change it back. This proves the test really checks something.
+- [ ] All tests pass.
+- [ ] A test fails if you change its expected text, and passes again when you change it back. This proves it really checks something.
 - [ ] `git status` does not list `node_modules`, `playwright-report` or `test-results`.
 
 ---
@@ -165,7 +148,7 @@ Every milestone uses the same nine actions. Commands are for PowerShell.
    ```
 6. **One source for today's date.** Create `app/clock.py` with a `today()` function. Always call it instead of `date.today()`, so tests can freeze the date.
 7. **Test-only routes.** Create `app/test_support.py` with `POST /test/reset`, `/test/seed` and `/test/clock`. Register them only when `APP_ENV` is `test`.
-8. **Keep test data separate.** In the Playwright backend entry, add `env: { APP_ENV: 'test', DATABASE_URL: 'sqlite:///./snuggle_test.db' }`, and apply migrations to that database too. Without this, a test reset could wipe your own data. Stop your normal servers before running Playwright from now on, because it reuses any that are running.
+8. **Keep test data separate.** Tests delete everything before they start, so they must never use your own database. pytest uses a temporary one (`conftest.py`), and Playwright uses `snuggle_test.db` (Step 0).
 9. **pytest settings.** Create `backend/pytest.ini` so pytest does not mistake `test_support.py` for a test:
    ```ini
    [pytest]
@@ -376,7 +359,7 @@ Every milestone uses the same nine actions. Commands are for PowerShell.
 
 **Note:** This turns a working app into a portfolio project. Start the QA documents early: adding test cases during each milestone is much easier than writing them all at the end.
 
-1. **GitHub Actions:** add `.github/workflows/ci.yml` to run pytest, lint, build and Playwright on every push. It normally runs on Linux, so the Python path in the Playwright config will need changing there.
+1. **GitHub Actions:** add `.github/workflows/ci.yml` to run pytest, lint, build and Playwright on every push. It normally runs on Linux; the Playwright config already picks the right Python path there, if the virtual environment is in `backend/.venv`.
 2. **QA documents** in `docs/`: test strategy, test plan, test cases and traceability, as listed in the README.
 3. **Accessibility:** `npm install -D @axe-core/playwright`, scan each page and tag the tests `@a11y`.
 4. **Full regression:** cover the main journey of every milestone, tagged `@regression`.
