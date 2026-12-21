@@ -17,8 +17,8 @@ The features, screens and rules below come from the interactive web mockup (`Snu
 | Tools installed, project folders, Git | Done |
 | Backend `/health` endpoint and first pytest | Done |
 | Frontend page that calls the backend | Done |
-| Playwright smoke test | Next |
-| Feature work (M1 to M8) | Not started |
+| Playwright smoke test and login tests | Done |
+| Feature work (M1 to M8) | M1 in progress: sign up, log in and log out done |
 | QA documents | Not started |
 
 ## Contents
@@ -347,13 +347,13 @@ Copy `.env.example` to `.env`. Never commit `.env`.
 | Suite | Command | Folder |
 |---|---|---|
 | Backend | `python -m pytest` | `backend` (virtual environment active) |
-| Smoke | `npx playwright test --grep @smoke` | `e2e` |
-| Regression | `npx playwright test --grep @regression` | `e2e` |
-| Accessibility | `npx playwright test --grep @a11y` | `e2e` |
-| API | `npx playwright test --grep @api` | `e2e` |
+| Smoke | `npx playwright test --grep "@smoke"` | `e2e` |
+| Regression | `npx playwright test --grep "@regression"` | `e2e` |
+| Accessibility | `npx playwright test --grep "@a11y"` | `e2e` |
+| API | `npx playwright test --grep "@api"` | `e2e` |
 | Report | `npx playwright show-report` | `e2e` |
 
-Start the backend with `APP_ENV=test` and the frontend before running Playwright.
+Playwright starts its own backend (port 8001), frontend (port 5174) and database (`backend/snuggle_test.db`), so your own servers can stay running and your data is not touched. Run `npm install` and `npx playwright install chromium` in `e2e` once first. No tests are tagged `@a11y` or `@api` yet.
 
 ---
 
@@ -373,7 +373,7 @@ These choices make the app easy to test and are part of the build, not an extra.
 ## Roadmap
 
 - [x] M0 Setup: tools, folders, Git, health endpoint, first test
-- [ ] Playwright smoke test and first push to GitHub
+- [x] Playwright smoke test and first push to GitHub
 - [ ] M1 Sign up, log in, log out, forgot password
 - [ ] M2 Pets and the add-pet wizard (add, edit, search, filter, archive, restore, delete)
 - [ ] M3 Health data: vaccinations, health records, weights
