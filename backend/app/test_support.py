@@ -54,8 +54,8 @@ def seed(session: Session = Depends(get_session)):
     )
     session.add_all(
         [
-            Pet(household_id=household.id, name="Bruno", species="Dog"),
-            Pet(household_id=household.id, name="Misty", species="Cat"),
+            Pet(household_id=household.id, name="Bruno", species="Dog", breed="Labrador"),
+            Pet(household_id=household.id, name="Misty", species="Cat", breed="Siamese"),
             Pet(
                 household_id=household.id,
                 name="Coco",

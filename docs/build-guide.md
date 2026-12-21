@@ -203,7 +203,7 @@ Every milestone uses the same nine actions. Commands are for PowerShell.
 4. **Rules:** refuse to delete the last active pet, with "Add another pet before deleting your only one". Archiving hides a pet but keeps its data.
 5. **App shell:** sidebar and top bar, shown on every logged-in page. Leave links to unfinished pages out for now.
 6. **Pets page:** cards, search by name or breed, species filter, and a separate Archived section.
-7. **Add-pet wizard:** Basics, Health basics, Vaccinations. Build the first two now; add the third in M3. Send new users here after sign up.
+7. **Add-pet wizard:** Basics, Health basics, Vaccinations. Build the first two now; add the third, and the weight field, in M3. Send new users here after sign up.
 8. **Pet profile:** the Overview tab with inline edit, and a delete confirmation offering "Archive instead".
 9. **Photo:** leave it until M5, which adds file upload.
 10. **Seed data:** Bruno, Misty and Coco (archived), as the README describes.

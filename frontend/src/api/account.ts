@@ -7,7 +7,7 @@ export type SignupInput = LoginInput & { name: string }
 
 export type ResetPasswordInput = { token: string; password: string }
 
-const accountKey = ['account']
+export const accountKey = ['account']
 
 /** Forget everything loaded for this user before the next one logs in. */
 function forgetUser(queryClient: QueryClient) {

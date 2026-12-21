@@ -21,12 +21,14 @@ test.describe('Accounts @regression', () => {
     await expect(page).toHaveURL('/signup')
   })
 
-  test('TC-AUTH-004 sign up with 8 characters logs in and survives a refresh', async ({ page, signupPage, homePage }) => {
+  test('TC-AUTH-004 sign up with 8 characters logs in and survives a refresh', async ({ page, signupPage, addPetPage, homePage }) => {
     await signupPage.open()
     await signupPage.signUp('Asha', 'asha@example.com', '12345678')
-    await expect(homePage.welcome).toHaveText('Welcome, Asha')
+    await expect(addPetPage.step).toBeVisible()
 
     await page.reload()
+    await expect(addPetPage.step).toBeVisible()
+    await homePage.open()
     await expect(homePage.welcome).toHaveText('Welcome, Asha')
   })
 

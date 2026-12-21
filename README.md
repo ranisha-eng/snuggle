@@ -18,7 +18,7 @@ The features, screens and rules below come from the interactive web mockup (`Snu
 | Backend `/health` endpoint and first pytest | Done |
 | Frontend page that calls the backend | Done |
 | Playwright smoke test and login tests | Done |
-| Feature work (M1 to M8) | M1 done, M2 in progress: pets backend done |
+| Feature work (M1 to M8) | M1 done, M2 in progress: Pets page and add-pet wizard done, pet profile next |
 | QA documents | Not started |
 
 ## Contents

@@ -1,9 +1,11 @@
 // Import test and expect from this file, not from @playwright/test.
 import { test as base, expect } from '@playwright/test'
 import { API_URL } from '../playwright.config'
+import { AddPetPage } from '../pages/AddPetPage'
 import { ForgotPasswordPage } from '../pages/ForgotPasswordPage'
 import { HomePage } from '../pages/HomePage'
 import { LoginPage } from '../pages/LoginPage'
+import { PetsPage } from '../pages/PetsPage'
 import { ResetPasswordPage } from '../pages/ResetPasswordPage'
 import { SignupPage } from '../pages/SignupPage'
 
@@ -12,11 +14,14 @@ type SampleUser = { email: string; password: string }
 type Fixtures = {
   cleanData: void
   sampleUser: SampleUser
+  loggedIn: void
   loginPage: LoginPage
   signupPage: SignupPage
   forgotPasswordPage: ForgotPasswordPage
   resetPasswordPage: ResetPasswordPage
   homePage: HomePage
+  petsPage: PetsPage
+  addPetPage: AddPetPage
 }
 
 export const test = base.extend<Fixtures>({
@@ -37,11 +42,20 @@ export const test = base.extend<Fixtures>({
     await use(await response.json())
   },
 
+  // Ask for loggedIn to start as Sam, with pets Bruno, Misty and Coco (archived).
+  loggedIn: async ({ page, sampleUser }, use) => {
+    const response = await page.request.post('/api/auth/login', { data: sampleUser })
+    expect(response.ok(), 'sample user logged in').toBeTruthy()
+    await use()
+  },
+
   loginPage: async ({ page }, use) => use(new LoginPage(page)),
   signupPage: async ({ page }, use) => use(new SignupPage(page)),
   forgotPasswordPage: async ({ page }, use) => use(new ForgotPasswordPage(page)),
   resetPasswordPage: async ({ page }, use) => use(new ResetPasswordPage(page)),
   homePage: async ({ page }, use) => use(new HomePage(page)),
+  petsPage: async ({ page }, use) => use(new PetsPage(page)),
+  addPetPage: async ({ page }, use) => use(new AddPetPage(page)),
 })
 
 export { expect }

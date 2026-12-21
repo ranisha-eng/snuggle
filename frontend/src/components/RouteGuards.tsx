@@ -21,12 +21,12 @@ export function RequireLogin() {
   return <Navigate to="/login" replace state={{ from: location.pathname }} />
 }
 
-/** Log in and sign up pages. Logged-in users go to the page they first asked for. */
-export function GuestOnly() {
+/** Pages for visitors. Logged-in users go to redirectTo, or the page they first asked for. */
+export function GuestOnly({ redirectTo }: { redirectTo?: string }) {
   const { data: account, isPending } = useAccount()
   const location = useLocation()
 
   if (isPending) return <p className="p-8">Loading...</p>
-  if (account) return <Navigate to={location.state?.from ?? '/'} replace />
+  if (account) return <Navigate to={redirectTo ?? location.state?.from ?? '/'} replace />
   return <Outlet />
 }
