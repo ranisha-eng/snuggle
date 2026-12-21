@@ -195,7 +195,7 @@ Every milestone uses the same nine actions. Commands are for PowerShell.
 
 **Note:** Pets are the centre of the app; everything later attaches to one. This milestone also introduces the most important rule: users see only their own household's data.
 
-**Branch:** `m2-pets`
+**Branches:** Part A `m2-pets-backend` (actions 1 to 4 and 10), Part B `m2-pets-page` (5 to 7), Part C `m2-pet-profile` (8)
 
 1. **Table:** `Pet`, with the fields in the README data model plus `household_id`. Create and apply a migration.
 2. **Safe lookup.** Write one helper, `get_pet_or_404(pet_id, user)`, which finds a pet only inside the user's household. Use it in every pet route.
@@ -397,5 +397,5 @@ Read the **last** line of a Python error first. It usually names the real proble
 The README marks these as proposed. Confirm them first:
 
 - [x] Before M1: passwords need at least 8 characters. Confirmed.
-- [ ] Before M2: microchip numbers have 15 digits.
+- [x] Before M2: microchip numbers have 15 digits. Confirmed.
 - [ ] Before M3: weight must be above zero, and a due date cannot be before the given date.

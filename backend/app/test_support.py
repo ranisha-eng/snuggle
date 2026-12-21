@@ -8,7 +8,7 @@ from sqlmodel import Session, SQLModel, delete
 
 from app import clock, email
 from app.db import get_session
-from app.models import Household, User
+from app.models import Household, Pet, User
 from app.security import hash_password
 
 router = APIRouter(prefix="/test", tags=["test support"])
@@ -51,6 +51,19 @@ def seed(session: Session = Depends(get_session)):
             email=SAMPLE_EMAIL,
             password_hash=hash_password(SAMPLE_PASSWORD),
         )
+    )
+    session.add_all(
+        [
+            Pet(household_id=household.id, name="Bruno", species="Dog"),
+            Pet(household_id=household.id, name="Misty", species="Cat"),
+            Pet(
+                household_id=household.id,
+                name="Coco",
+                species="Other",
+                breed="Rabbit",
+                archived=True,
+            ),
+        ]
     )
     session.commit()
     return {"email": SAMPLE_EMAIL, "password": SAMPLE_PASSWORD}

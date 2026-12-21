@@ -18,7 +18,7 @@ The features, screens and rules below come from the interactive web mockup (`Snu
 | Backend `/health` endpoint and first pytest | Done |
 | Frontend page that calls the backend | Done |
 | Playwright smoke test and login tests | Done |
-| Feature work (M1 to M8) | M1 done, M2 next |
+| Feature work (M1 to M8) | M1 done, M2 in progress: pets backend done |
 | QA documents | Not started |
 
 ## Contents
@@ -155,8 +155,9 @@ Reminder preferences (each is an on/off switch):
 10. All date logic uses one `today()` function, so tests can freeze the date.
 11. Passwords need at least 8 characters (128 at most).
 12. A password reset link works once, for 1 hour, and only the newest link works. Resetting a password logs the user out everywhere.
+13. A pet needs only a name and species. The microchip number, if given, has 15 digits, and the birth date cannot be in the future.
 
-Proposed (not shown in the mockup, confirm before building): the microchip number has 15 digits; weight must be a positive number; a due date cannot be before the given date.
+Proposed (not shown in the mockup, confirm before building): weight must be a positive number; a due date cannot be before the given date.
 
 ---
 

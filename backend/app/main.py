@@ -2,7 +2,7 @@ from fastapi import FastAPI
 
 from app.config import Settings, settings
 from app.errors import add_error_handlers
-from app.routers import account, auth
+from app.routers import account, auth, pets
 
 
 def create_app(settings: Settings) -> FastAPI:
@@ -15,6 +15,7 @@ def create_app(settings: Settings) -> FastAPI:
 
     app.include_router(auth.router)
     app.include_router(account.router)
+    app.include_router(pets.router)
 
     if settings.app_env == "test":
         from app import test_support
