@@ -7,6 +7,7 @@ from pathlib import Path
 # Set these before importing the app, so tests never touch your real database.
 _temp_dir = tempfile.TemporaryDirectory(prefix="snuggle-tests-", ignore_cleanup_errors=True)
 os.environ["APP_ENV"] = "test"
+os.environ["SECRET_KEY"] = "only-for-automated-tests-0123456789"
 os.environ["DATABASE_URL"] = f"sqlite:///{Path(_temp_dir.name).as_posix()}/test.db"
 os.environ["UPLOAD_DIR"] = str(Path(_temp_dir.name) / "uploads")
 

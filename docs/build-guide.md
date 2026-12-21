@@ -411,6 +411,6 @@ Read the **last** line of a Python error first. It usually names the real proble
 
 The README marks these as proposed. Confirm them first:
 
-- [ ] Before M1: passwords need at least 8 characters.
+- [x] Before M1: passwords need at least 8 characters. Confirmed.
 - [ ] Before M2: microchip numbers have 15 digits.
 - [ ] Before M3: weight must be above zero, and a due date cannot be before the given date.
