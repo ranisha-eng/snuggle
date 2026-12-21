@@ -18,6 +18,7 @@ class Settings:
     secret_key: str
     database_url: str
     upload_dir: str
+    frontend_url: str
     cors_origins: list[str]
 
 
@@ -36,6 +37,7 @@ def load_settings(env: Mapping[str, str]) -> Settings:
         secret_key=secret_key,
         database_url=env.get("DATABASE_URL", "sqlite:///./snuggle.db"),
         upload_dir=env.get("UPLOAD_DIR", "./uploads"),
+        frontend_url=env.get("FRONTEND_URL", "http://localhost:5173").rstrip("/"),
         cors_origins=[origin.strip() for origin in origins.split(",") if origin.strip()],
     )
 

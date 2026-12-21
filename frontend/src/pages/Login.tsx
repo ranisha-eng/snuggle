@@ -30,6 +30,11 @@ export default function Login() {
 
   return (
     <AuthLayout title="Log in">
+      {location.state?.notice && (
+        <p role="status" data-testid="login-notice" className="mb-4 rounded-lg bg-teal-50 p-3 text-sm text-teal-900">
+          {location.state.notice}
+        </p>
+      )}
       <form onSubmit={onSubmit} noValidate>
         <TextField
           label="Email"
@@ -50,6 +55,11 @@ export default function Login() {
         <FormSubmit label="Log in" busy={login.isPending} testId="login-submit" error={errors.root?.message} />
       </form>
       <p className="mt-4 text-sm">
+        <Link to="/forgot-password" data-testid="login-to-forgot" className="text-teal-700 underline">
+          Forgot password?
+        </Link>
+      </p>
+      <p className="mt-2 text-sm">
         New to Snuggle?{' '}
         <Link to="/signup" state={location.state} data-testid="login-to-signup" className="text-teal-700 underline">
           Create an account

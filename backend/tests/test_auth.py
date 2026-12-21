@@ -110,9 +110,9 @@ def test_bad_tokens_are_refused(client, problem):
     past = datetime.now(UTC) - timedelta(hours=1)
     token = {
         "garbage": "not-a-token",
-        "wrong key": jwt.encode({"sub": "1", "exp": soon}, "another-key-that-is-long-enough-123", "HS256"),
-        "expired": jwt.encode({"sub": "1", "exp": past}, settings.secret_key, "HS256"),
-        "deleted user": security.create_token(999),
+        "wrong key": jwt.encode({"sub": "1", "ver": 0, "exp": soon}, "another-key-that-is-long-enough-123", "HS256"),
+        "expired": jwt.encode({"sub": "1", "ver": 0, "exp": past}, settings.secret_key, "HS256"),
+        "deleted user": security.create_token(User(id=999, session_version=0)),
     }[problem]
     client.cookies.clear()
     client.cookies.set(security.COOKIE_NAME, token)

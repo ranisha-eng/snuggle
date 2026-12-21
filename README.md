@@ -18,7 +18,7 @@ The features, screens and rules below come from the interactive web mockup (`Snu
 | Backend `/health` endpoint and first pytest | Done |
 | Frontend page that calls the backend | Done |
 | Playwright smoke test and login tests | Done |
-| Feature work (M1 to M8) | M1 in progress: sign up, log in and log out done |
+| Feature work (M1 to M8) | M1 done, M2 next |
 | QA documents | Not started |
 
 ## Contents
@@ -154,6 +154,7 @@ Reminder preferences (each is an on/off switch):
 9. Care tasks reset each day. Custom tasks belong to one pet.
 10. All date logic uses one `today()` function, so tests can freeze the date.
 11. Passwords need at least 8 characters (128 at most).
+12. A password reset link works once, for 1 hour, and only the newest link works. Resetting a password logs the user out everywhere.
 
 Proposed (not shown in the mockup, confirm before building): the microchip number has 15 digits; weight must be a positive number; a due date cannot be before the given date.
 
@@ -168,6 +169,8 @@ The mockup shows these confirmation and error messages. Keep the wording so test
 | Profile saved | Profile updated |
 | Account saved | Account updated |
 | Password changed | Password updated |
+| Reset link requested | If an account exists for this email, we have sent a reset link. It works for 1 hour. |
+| Reset link not valid | This link is invalid or has expired |
 | Record saved | Health record saved for {pet} |
 | Document saved | Document saved for {pet} |
 | Appointment booked | Appointment booked for {pet} |
@@ -338,6 +341,7 @@ Copy `.env.example` to `.env`. Never commit `.env`.
 | `SECRET_KEY` | long random text | Signs login tokens |
 | `DATABASE_URL` | `sqlite:///./snuggle.db` | Database location |
 | `UPLOAD_DIR` | `./uploads` | Where documents are stored |
+| `FRONTEND_URL` | `http://localhost:5173` | Start of the links in emails |
 | `CORS_ORIGINS` | `http://localhost:5173` | Allowed browser origins |
 
 ---
@@ -374,7 +378,7 @@ These choices make the app easy to test and are part of the build, not an extra.
 
 - [x] M0 Setup: tools, folders, Git, health endpoint, first test
 - [x] Playwright smoke test and first push to GitHub
-- [ ] M1 Sign up, log in, log out, forgot password
+- [x] M1 Sign up, log in, log out, forgot password
 - [ ] M2 Pets and the add-pet wizard (add, edit, search, filter, archive, restore, delete)
 - [ ] M3 Health data: vaccinations, health records, weights
 - [ ] M4 Home: countdown, daily care, upcoming visits, activity

@@ -178,8 +178,8 @@ Every milestone uses the same nine actions. Commands are for PowerShell.
 
 ### Part C: forgot password (`m1-forgot`)
 
-1. Add a `PasswordReset` table: user, hashed token, expiry time, used or not.
-2. Write an email service with a **fake** version that prints the email in the terminal. Use a real provider only when you deploy.
+1. Add a `PasswordReset` table: user, hashed token, expiry time. Delete the row once the link is used. Add `session_version` to `User`; raising it ends every login.
+2. Write an email service (`app/email.py`) that prints the email in the backend terminal. Use a real provider only when you deploy.
 3. Add `POST /auth/forgot`. Always give the same reply, whether or not the email exists.
 4. Add `POST /auth/reset`. Accept each link once, and only before it expires.
 5. Build the "forgot" and "choose a new password" pages.
@@ -187,6 +187,7 @@ Every milestone uses the same nine actions. Commands are for PowerShell.
 **Check it works**
 - [ ] The printed link changes the password, and the old password stops working.
 - [ ] Using the link a second time is refused.
+- [ ] A second browser that was logged in is logged out.
 
 ---
 
@@ -364,7 +365,8 @@ Every milestone uses the same nine actions. Commands are for PowerShell.
 3. **Accessibility:** `npm install -D @axe-core/playwright`, scan each page and tag the tests `@a11y`.
 4. **Full regression:** cover the main journey of every milestone, tagged `@regression`.
 5. **Deploy:** choose a host. Use HTTPS, a new `SECRET_KEY`, `APP_ENV=prod` and a real email service. Many free hosts erase local files on restart, so check where the database and uploads will be kept.
-6. **Portfolio write-up:** add screenshots, a link to the app and a short summary of your testing to the README.
+6. **Limit attempts:** before the app is public, limit how often someone can try passwords or ask for reset links.
+7. **Portfolio write-up:** add screenshots, a link to the app and a short summary of your testing to the README.
 
 **Check it works**
 - [ ] A pull request shows a green tick, and a broken test turns it red.

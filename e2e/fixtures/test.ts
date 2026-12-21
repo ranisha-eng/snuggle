@@ -1,8 +1,10 @@
 // Import test and expect from this file, not from @playwright/test.
 import { test as base, expect } from '@playwright/test'
 import { API_URL } from '../playwright.config'
+import { ForgotPasswordPage } from '../pages/ForgotPasswordPage'
 import { HomePage } from '../pages/HomePage'
 import { LoginPage } from '../pages/LoginPage'
+import { ResetPasswordPage } from '../pages/ResetPasswordPage'
 import { SignupPage } from '../pages/SignupPage'
 
 type SampleUser = { email: string; password: string }
@@ -12,6 +14,8 @@ type Fixtures = {
   sampleUser: SampleUser
   loginPage: LoginPage
   signupPage: SignupPage
+  forgotPasswordPage: ForgotPasswordPage
+  resetPasswordPage: ResetPasswordPage
   homePage: HomePage
 }
 
@@ -35,6 +39,8 @@ export const test = base.extend<Fixtures>({
 
   loginPage: async ({ page }, use) => use(new LoginPage(page)),
   signupPage: async ({ page }, use) => use(new SignupPage(page)),
+  forgotPasswordPage: async ({ page }, use) => use(new ForgotPasswordPage(page)),
+  resetPasswordPage: async ({ page }, use) => use(new ResetPasswordPage(page)),
   homePage: async ({ page }, use) => use(new HomePage(page)),
 })
 

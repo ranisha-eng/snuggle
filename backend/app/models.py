@@ -1,5 +1,7 @@
 """Database tables. After changing this file, create a migration with Alembic."""
 
+from datetime import datetime
+
 from sqlmodel import Field, SQLModel
 
 
@@ -18,3 +20,14 @@ class User(SQLModel, table=True):
     name: str
     email: str = Field(unique=True, index=True)
     password_hash: str
+    # Raising this number ends every login the user has. See security.py.
+    session_version: int = Field(default=0, sa_column_kwargs={"server_default": "0"})
+
+
+class PasswordReset(SQLModel, table=True):
+    """A password reset link that has not been used yet."""
+
+    id: int | None = Field(default=None, primary_key=True)
+    user_id: int = Field(foreign_key="user.id", index=True)
+    token_hash: str = Field(unique=True, index=True)
+    expires_at: datetime  # UTC

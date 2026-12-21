@@ -8,6 +8,8 @@ export class LoginPage {
   readonly passwordError
   readonly formError
   readonly backendStatus
+  readonly forgotPassword
+  readonly notice
 
   constructor(private readonly page: Page) {
     this.email = page.getByTestId('login-email')
@@ -17,6 +19,8 @@ export class LoginPage {
     this.passwordError = page.getByTestId('login-password-error')
     this.formError = page.getByTestId('form-error')
     this.backendStatus = page.getByTestId('backend-status')
+    this.forgotPassword = page.getByTestId('login-to-forgot')
+    this.notice = page.getByTestId('login-notice')
   }
 
   async open() {

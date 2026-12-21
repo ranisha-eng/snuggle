@@ -1,5 +1,7 @@
 """Password hashing, login tokens and the "who is logged in?" check."""
 
+import hashlib
+import secrets
 from datetime import UTC, datetime, timedelta
 
 import jwt
@@ -36,21 +38,34 @@ def check_password(password: str, password_hash: str | None) -> bool:
     return matches and password_hash is not None
 
 
-def create_token(user_id: int) -> str:
+def create_token(user: User) -> str:
     # Uses the real time, not clock.today(), so freezing the date cannot break logins.
     expires = datetime.now(UTC) + SESSION_LENGTH
-    return jwt.encode({"sub": str(user_id), "exp": expires}, settings.secret_key, ALGORITHM)
+    claims = {"sub": str(user.id), "ver": user.session_version, "exp": expires}
+    return jwt.encode(claims, settings.secret_key, ALGORITHM)
 
 
-def read_token(token: str) -> int | None:
-    """Return the user id, or None if the token is changed, expired or not ours."""
+def read_token(token: str) -> tuple[int, int] | None:
+    """Return the user id and session version, or None if the token is not valid."""
     try:
         claims = jwt.decode(
-            token, settings.secret_key, algorithms=[ALGORITHM], options={"require": ["sub", "exp"]}
+            token,
+            settings.secret_key,
+            algorithms=[ALGORITHM],
+            options={"require": ["sub", "ver", "exp"]},
         )
-        return int(claims["sub"])
+        return int(claims["sub"]), int(claims["ver"])
     except (jwt.InvalidTokenError, ValueError):
         return None
+
+
+def create_reset_token() -> str:
+    return secrets.token_urlsafe(32)
+
+
+def hash_reset_token(token: str) -> str:
+    """A fast hash is enough here, because the token is long and random, unlike a password."""
+    return hashlib.sha256(token.encode()).hexdigest()
 
 
 def _cookie_options() -> dict:
@@ -58,10 +73,10 @@ def _cookie_options() -> dict:
     return {"httponly": True, "samesite": "lax", "secure": settings.app_env == "prod", "path": "/"}
 
 
-def set_login_cookie(response: Response, user_id: int) -> None:
+def set_login_cookie(response: Response, user: User) -> None:
     response.set_cookie(
         COOKIE_NAME,
-        create_token(user_id),
+        create_token(user),
         max_age=int(SESSION_LENGTH.total_seconds()),
         **_cookie_options(),
     )
@@ -73,8 +88,8 @@ def clear_login_cookie(response: Response) -> None:
 
 def get_current_user(request: Request, session: Session = Depends(get_session)) -> User:
     """Use in every route that needs a logged-in user."""
-    user_id = read_token(request.cookies.get(COOKIE_NAME, ""))
-    user = session.get(User, user_id) if user_id is not None else None
-    if user is None:
+    claims = read_token(request.cookies.get(COOKIE_NAME, ""))
+    user = session.get(User, claims[0]) if claims else None
+    if user is None or user.session_version != claims[1]:
         raise AppError(401, "not_logged_in", "Log in to continue")
     return user

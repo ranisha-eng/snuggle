@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends
 from pydantic import BaseModel
 from sqlmodel import Session, SQLModel, delete
 
-from app import clock
+from app import clock, email
 from app.db import get_session
 from app.models import Household, User
 from app.security import hash_password
@@ -33,6 +33,7 @@ def reset(session: Session = Depends(get_session)):
     clear_data(session)
     session.commit()
     clock.freeze(None)
+    email.outbox.clear()
     return {"status": "ok"}
 
 
@@ -60,3 +61,9 @@ def set_clock(body: ClockRequest):
     """Freeze today's date, or send null to use the real date."""
     clock.freeze(body.today)
     return {"today": clock.today()}
+
+
+@router.get("/emails")
+def list_emails():
+    """Emails the app has sent since the last reset, oldest first."""
+    return email.outbox

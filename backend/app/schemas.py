@@ -21,6 +21,15 @@ class LoginRequest(BaseModel):
     password: Annotated[str, StringConstraints(min_length=1, max_length=128)]
 
 
+class ForgotPasswordRequest(BaseModel):
+    email: Email
+
+
+class ResetPasswordRequest(BaseModel):
+    token: Annotated[str, StringConstraints(max_length=200)]
+    password: NewPassword
+
+
 class AccountResponse(BaseModel):
     """What the frontend may know about a user. Never add the password hash."""
 

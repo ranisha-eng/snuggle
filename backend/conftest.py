@@ -15,7 +15,7 @@ import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 from sqlmodel import Session, SQLModel  # noqa: E402
 
-from app import clock, models  # noqa: E402, F401
+from app import clock, email, models  # noqa: E402, F401
 from app.db import engine  # noqa: E402
 from app.main import app  # noqa: E402
 
@@ -24,6 +24,7 @@ from app.main import app  # noqa: E402
 def clean_state():
     """Start every test with empty tables and the real date."""
     SQLModel.metadata.create_all(engine)
+    email.outbox.clear()
     clock.freeze(None)
     yield
     clock.freeze(None)
