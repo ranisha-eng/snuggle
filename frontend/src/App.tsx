@@ -12,7 +12,7 @@ export default function App() {
 
   return (
     <main className="p-8">
-      <h1 className="text-3xl font-bold">Snoot</h1>
+      <h1 className="text-3xl font-bold">Snuggle</h1>
       <p data-testid="backend-status" className="mt-4">{status}</p>
     </main>
   )

@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-app = FastAPI(title="Snoot API")
+app = FastAPI(title="Snuggle API")
 
 
 @app.get("/health")
