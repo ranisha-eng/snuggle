@@ -153,8 +153,9 @@ Reminder preferences (each is an on/off switch):
 8. A user can only see and change data in their own household. Invited family members share that household's data.
 9. Care tasks reset each day. Custom tasks belong to one pet.
 10. All date logic uses one `today()` function, so tests can freeze the date.
+11. Passwords need at least 8 characters (128 at most).
 
-Proposed (not shown in the mockup, confirm before building): passwords need at least 8 characters; the microchip number has 15 digits; weight must be a positive number; a due date cannot be before the given date.
+Proposed (not shown in the mockup, confirm before building): the microchip number has 15 digits; weight must be a positive number; a due date cannot be before the given date.
 
 ---
 

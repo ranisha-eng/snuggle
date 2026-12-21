@@ -8,9 +8,13 @@ from sqlmodel import Session, SQLModel, delete
 
 from app import clock
 from app.db import get_session
-from app.models import Household
+from app.models import Household, User
+from app.security import hash_password
 
 router = APIRouter(prefix="/test", tags=["test support"])
+
+SAMPLE_EMAIL = "sam@example.com"
+SAMPLE_PASSWORD = "sample-password"
 
 
 class ClockRequest(BaseModel):
@@ -38,8 +42,17 @@ def seed(session: Session = Depends(get_session)):
     clear_data(session)
     household = Household(name="Sample household")
     session.add(household)
+    session.flush()
+    session.add(
+        User(
+            household_id=household.id,
+            name="Sam",
+            email=SAMPLE_EMAIL,
+            password_hash=hash_password(SAMPLE_PASSWORD),
+        )
+    )
     session.commit()
-    return {"household_id": household.id}
+    return {"email": SAMPLE_EMAIL, "password": SAMPLE_PASSWORD}
 
 
 @router.post("/clock")
